@@ -1,0 +1,18 @@
+/* App Container - Main Layout */
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* Copyright */
+.copyright {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  z-index: 5;
+}
