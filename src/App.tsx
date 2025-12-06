@@ -1,4 +1,5 @@
 import WheelCarousel from './components/WheelCarousel';
+import BottomNav from './components/BottomNav';
 import './App.css';
 
 // Portfolio data - 22 cards for tighter spacing on the wheel
@@ -23,8 +24,6 @@ const portfolioCards = [
     { id: 18, title: 'zellify app', image: '/frame.png' },
     { id: 19, title: 'zellify app', image: '/frame.png' },
     { id: 20, title: 'zellify app', image: '/frame.png' },
-    { id: 21, title: 'zellify app', image: '/frame.png' },
-    { id: 22, title: 'zellify app', image: '/frame.png' },
 ];
 
 function App() {
@@ -32,6 +31,9 @@ function App() {
         <div className="app-container">
             {/* Wheel Carousel */}
             <WheelCarousel cards={portfolioCards} />
+
+            {/* Bottom Navigation */}
+            <BottomNav />
         </div>
     );
 }
