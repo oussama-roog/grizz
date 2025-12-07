@@ -1,3 +1,9 @@
+# install dep
+
+```
+npm install
+```
+
 # run
 
 ```
