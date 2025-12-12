@@ -1,0 +1,167 @@
+/* ImageModal.css - Full-page modal for viewing expanded images */
+
+/* Full-page overlay */
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #FAFAFA;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+/* Base layer - Logo (same as ProjectModal) */
+.image-modal-logo {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: 0;
+    top: 50%;
+    transform: translate(-100%, -50%);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.image-modal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Copyright text */
+.image-modal-copyright {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: #A3A3A3;
+    z-index: 1;
+}
+
+/* Blur overlays */
+.image-modal-blur-top {
+    position: absolute;
+    width: 100%;
+    height: 180px;
+    left: 0;
+    top: 0;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.image-modal-blur-bottom {
+    position: absolute;
+    width: 100%;
+    height: 180px;
+    left: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(1px);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Main content panel */
+.image-modal-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 4px 0 0;
+    gap: 4px;
+    position: absolute;
+    width: 1254px;
+    max-width: calc(100vw - 120px);
+    height: 705px;
+    max-height: calc(100vh - 200px);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 0.8px solid #E5E7EB;
+    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(6px);
+    border-radius: 2px;
+    z-index: 10;
+}
+
+/* Close button */
+.image-modal-close {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0 4px;
+    gap: 10px;
+    height: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: #A3A3A3;
+    transition: color 0.2s ease;
+}
+
+.image-modal-close:hover {
+    color: #666;
+}
+
+/* Content container */
+.image-modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px;
+    gap: 12px;
+    width: 100%;
+    height: calc(100% - 20px);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Background image layer (blurred) */
+.image-modal-bg-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px);
+    opacity: 0.6;
+    border-radius: 2px;
+    z-index: 0;
+}
+
+/* Main expanded image */
+.image-modal-main-image {
+    width: 100%;
+    height: 100%;
+    background: url('/Checker.png');
+    border-radius: 1.5px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.image-modal-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.5px;
+}

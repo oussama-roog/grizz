@@ -1,8 +1,9 @@
 import { useState, useRef } from 'react';
 import type { MouseEvent } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import type { PortfolioProject } from '../data/portfolioData';
 import BottomNav from './BottomNav';
+import ImageModal from './ImageModal';
 import './ProjectModal.css';
 
 interface ProjectModalProps {
@@ -14,9 +15,10 @@ interface ProjectModalProps {
 interface TiltImageProps {
     src: string;
     alt: string;
+    onClick: () => void;
 }
 
-const TiltImage: React.FC<TiltImageProps> = ({ src, alt }) => {
+const TiltImage: React.FC<TiltImageProps> = ({ src, alt, onClick }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
     const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50 });
@@ -76,6 +78,7 @@ const TiltImage: React.FC<TiltImageProps> = ({ src, alt }) => {
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
+            onClick={onClick}
         >
             {/* Glare Effect */}
             <div
@@ -91,6 +94,8 @@ const TiltImage: React.FC<TiltImageProps> = ({ src, alt }) => {
 };
 
 const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+    const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+
     return (
         <motion.div
             className="project-modal-overlay"
@@ -129,6 +134,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                                 key={index}
                                 src={image}
                                 alt={`${project.title} - ${index + 1}`}
+                                onClick={() => setSelectedImageIndex(index)}
                             />
                         ))}
                     </div>
@@ -155,6 +161,18 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
 
             {/* Bottom Navigation */}
             <BottomNav />
+
+            {/* Image Modal */}
+            <AnimatePresence>
+                {selectedImageIndex !== null && (
+                    <ImageModal
+                        imageSrc={project.images[selectedImageIndex]}
+                        imageAlt={`${project.title} - ${selectedImageIndex + 1}`}
+                        backgroundImage={project.backgroundImage}
+                        onClose={() => setSelectedImageIndex(null)}
+                    />
+                )}
+            </AnimatePresence>
         </motion.div>
     );
 };

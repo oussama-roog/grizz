@@ -17,6 +17,4 @@ export const portfolioCards: PortfolioProject[] = [
     { id: 9, title: 'zellify app', images: ['/frame.png', '/frame.png', '/frame.png', '/frame.png'], backgroundImage: '/bg.png' },
     { id: 10, title: 'zellify app', images: ['/frame.png', '/frame.png', '/frame.png', '/frame.png'], backgroundImage: '/bg.png' },
     { id: 11, title: 'zellify app', images: ['/frame.png', '/frame.png', '/frame.png', '/frame.png'], backgroundImage: '/bg.png' },
-    { id: 12, title: 'zellify app', images: ['/frame.png', '/frame.png', '/frame.png', '/frame.png'], backgroundImage: '/bg.png' },
-    { id: 13, title: 'zellify app', images: ['/frame.png', '/frame.png', '/frame.png', '/frame.png'], backgroundImage: '/bg.png' },
 ];

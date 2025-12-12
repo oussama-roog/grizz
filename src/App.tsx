@@ -11,6 +11,9 @@ function App() {
     const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
     return (
         <div className="app-container">
+            {/* Copyright */}
+            <div className="copyright">©2025</div>
+
             {/* Wheel Carousel */}
             <WheelCarousel
                 cards={portfolioCards}
