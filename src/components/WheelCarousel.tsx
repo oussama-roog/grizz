@@ -1,23 +1,21 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import PortfolioCard from './PortfolioCard';
 import './WheelCarousel.css';
-
-interface CardData {
-    id: number;
-    title: string;
-    image: string;
-}
+import type { PortfolioProject } from '../data/portfolioData';
 
 interface WheelCarouselProps {
-    cards: CardData[];
+    cards: PortfolioProject[];
+    onProjectClick: (project: PortfolioProject) => void;
 }
 
-const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
+const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards, onProjectClick }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [rotation, setRotation] = useState(0);
     const velocityRef = useRef(0);
     const animationRef = useRef<number | null>(null);
     const isAnimatingRef = useRef(false);
+    const isDraggingRef = useRef(false);
+    const startXRef = useRef(0);
 
     // Wheel configuration - CENTER at right edge (100vw), radius = 100vw
     const getWheelConfig = useCallback(() => {
@@ -28,7 +26,8 @@ const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
             // Wheel center is exactly at the right edge of the viewport
             centerX: vw, // 100% of viewport width
             centerY: vh / 2,
-            radius: vw / 2, // Radius = 100% of viewport width, so cards appear at center
+            radiusX: vw / 2, // Horizontal radius (width)
+            radiusY: vw / 3, // Vertical radius (height) - creates oval shape
         };
     }, []);
 
@@ -65,7 +64,7 @@ const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
 
     // Handle wheel scroll - INFINITE
     const handleWheel = useCallback((e: WheelEvent) => {
-        e.preventDefault();
+        // e.preventDefault(); // Remove preventDefault to allow normal page interaction if needed, but for wheel usually we want it
 
         // Add velocity based on scroll delta
         const scrollSensitivity = 0.0008;
@@ -74,6 +73,18 @@ const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
         // Start animation
         startAnimation();
     }, [startAnimation]);
+
+    // Track drag state to distinguish click from drag
+    const handleMouseDown = (e: React.MouseEvent) => {
+        isDraggingRef.current = false;
+        startXRef.current = e.clientX;
+    };
+
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (Math.abs(e.clientX - startXRef.current) > 5) {
+            isDraggingRef.current = true;
+        }
+    };
 
     useEffect(() => {
         const container = containerRef.current;
@@ -92,21 +103,21 @@ const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
 
     // Calculate card positions along the LEFT arc of the wheel (visible part)
     const getCardPosition = (index: number, totalCards: number) => {
-        const { centerX, centerY, radius } = wheelConfig;
+        const { centerX, centerY, radiusX, radiusY } = wheelConfig;
 
-        // Cards distributed around the full circle for infinite scrolling
+        // Cards distributed around the full ellipse for infinite scrolling
         const anglePerCard = (Math.PI * 2) / totalCards;
         const baseAngle = index * anglePerCard;
 
         // Add rotation (continuous, no wrapping needed for position calc)
         const angle = baseAngle + rotation;
 
-        // Position on the circle
-        const x = centerX + radius * Math.cos(angle + Math.PI); // +PI to put cards on LEFT side
-        const y = centerY + radius * Math.sin(angle + Math.PI);
+        // Position on the ellipse (oval shape)
+        const x = centerX + radiusX * Math.cos(angle + Math.PI); // +PI to put cards on LEFT side
+        const y = centerY + radiusY * Math.sin(angle + Math.PI);
 
         // Calculate scale based on x position (cards closer to left edge = smaller)
-        const normalizedX = (x - (centerX - radius)) / (radius * 0.8);
+        const normalizedX = (x - (centerX - radiusX)) / (radiusX * 0.8);
         const scale = 0.7 + Math.max(0, Math.min(0.3, (1 - normalizedX) * 0.5));
 
         // Z-index: cards more toward center of screen = higher
@@ -145,11 +156,19 @@ const WheelCarousel: React.FC<WheelCarouselProps> = ({ cards }) => {
                             transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale})`,
                             zIndex,
                             opacity: Math.min(1, scale + 0.2),
+                            cursor: 'pointer', // Suggest clickability
+                        }}
+                        onMouseDown={handleMouseDown}
+                        onMouseMove={handleMouseMove}
+                        onClick={() => {
+                            if (!isDraggingRef.current) {
+                                onProjectClick(card);
+                            }
                         }}
                     >
                         <PortfolioCard
                             title={card.title}
-                            image={card.image}
+                            image={card.images[0]}
                         />
                     </div>
                 );
