@@ -1,0 +1,247 @@
+/* ProjectModal.css - Full-page modal with 3-column layout */
+
+/* Full-page overlay */
+.project-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #FAFAFA;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Base layer - Logo */
+.project-modal-logo {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 90px;
+    top: calc(50% - 200px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.project-modal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Copyright text */
+.project-modal-copyright {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: #A3A3A3;
+    z-index: 1;
+}
+
+/* Main content panel - 3 columns */
+.project-modal-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 4px 0 0;
+    gap: 4px;
+    position: absolute;
+    width: 1254px;
+    max-width: calc(100vw - 120px);
+    height: 705px;
+    max-height: calc(100vh - 200px);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    /* background: linear-gradient(180deg, rgba(243, 244, 246, 0.4) 0%, rgba(229, 231, 235, 0.4) 100%); */
+    border: 0.8px solid #E5E7EB;
+    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(6px);
+    border-radius: 2px;
+    z-index: 10;
+}
+
+/* Close button */
+.project-modal-close {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0 4px;
+    gap: 10px;
+    height: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: #A3A3A3;
+    transition: color 0.2s ease;
+}
+
+.project-modal-close:hover {
+    color: #666;
+}
+
+/* 3-column layout container */
+.project-modal-columns {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0;
+    width: 100%;
+    height: calc(100% - 20px);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background image layer (blurred, visible in columns) */
+.project-modal-bg-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px);
+    opacity: 0.6;
+    border-radius: 2px;
+    z-index: 0;
+}
+
+/* Left column - Image list */
+.project-modal-col-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px;
+    gap: 12px;
+    width: 280px;
+    height: 100%;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.project-modal-col-left::-webkit-scrollbar {
+    width: 4px;
+}
+
+.project-modal-col-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.project-modal-col-left::-webkit-scrollbar-thumb {
+    background: rgba(163, 163, 163, 0.4);
+    border-radius: 2px;
+}
+
+/* Image item in left column */
+.project-modal-image-item {
+    width: 264px;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.project-modal-image-item:hover {
+    opacity: 0.8;
+}
+
+.project-modal-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Divider between columns */
+.project-modal-divider {
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(243, 244, 246, 0.4) 0%, rgba(229, 231, 235, 0.4) 100%), #FAFAFA;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+/* Middle column - Project info */
+.project-modal-col-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 10px;
+    width: 280px;
+    height: 100%;
+    z-index: 3;
+}
+
+/* Project info row */
+.project-modal-info-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0;
+    gap: 10px;
+    width: 100%;
+}
+
+.project-modal-info-text {
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: #A3A3A3;
+    mix-blend-mode: plus-darker;
+}
+
+/* Right column - Empty with background */
+.project-modal-col-right {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    /* Empty - just shows background image */
+}
+
+/* Blur overlays for top and bottom */
+.project-modal-blur-top {
+    position: absolute;
+    width: 100%;
+    height: 180px;
+    left: 0;
+    top: 0;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.project-modal-blur-bottom {
+    position: absolute;
+    width: 100%;
+    height: 180px;
+    left: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(1px);
+    pointer-events: none;
+    z-index: 5;
+}
