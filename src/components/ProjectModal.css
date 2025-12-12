@@ -160,17 +160,29 @@
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.project-modal-image-item:hover {
-    opacity: 0.8;
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
 }
 
 .project-modal-image-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
+}
+
+/* Glare effect overlay */
+.project-modal-image-glare {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+    border-radius: 2px;
 }
 
 /* Divider between columns */
